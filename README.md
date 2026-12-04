@@ -24,7 +24,16 @@ src/
   content/     # site, concepts, compose, examples, notes
   components/  # layout chrome, embeds, legal
   pages/       # routes
-public/        # favicon, robots.txt, CNAME
+room-studio/   # 3D room + image placement SPA (build → public/room-studio/)
+vault/         # encrypted local vault SPA (build → public/vault/)
+public/        # favicon, robots.txt, CNAME; SPAs built into public/*/ before site build
+```
+
+**Room Studio** (local dev):
+
+```bash
+cd room-studio && npm install && npm run dev   # http://localhost:5173/room-studio/
+# Or build into the Astro site: cd room-studio && npm run build && cd .. && npm run dev
 ```
 
 ## Content

@@ -1,6 +1,7 @@
 # build output
 dist/
 public/vault/
+public/room-studio/
 # generated types
 .astro/
 
