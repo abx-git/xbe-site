@@ -84,6 +84,31 @@ export const concepts: readonly Concept[] = [
       'Golden path in short: Install → Adopt → Continue → Maintain → Verify. Details in the Assistant and workflow prompts.',
     ],
   },
+  {
+    slug: 'room-studio',
+    title: 'Room Studio — 3D space & image placement',
+    shortTitle: 'Room Studio',
+    status: 'experimental',
+    oneLiner:
+      'Walk a 3D room in the browser, upload images as planes, and position them on walls — layouts saved locally.',
+    problem:
+      'Presenting photos, art, or floor plans in spatial context usually needs a custom viewer or a heavy authoring tool. A lightweight web demo should load a room and let you place 2D images interactively.',
+    approach:
+      'A client-only Vite SPA with React Three Fiber: procedural placeholder room (swap in a .glb later), first-person or orbit navigation, TransformControls for placed images, localStorage plus JSON import/export.',
+    artifact: {
+      name: 'room-studio-snapshot-v1 (.json)',
+      detail: 'Positions, rotations, scale, and base64 image payloads for reloadable virtual walkthroughs.',
+    },
+    demo: [
+      { label: 'Room Studio (full screen)', href: '/room-studio/' },
+      { label: 'Embedded demo', href: '/concepts/room-studio/demo' },
+    ],
+    related: [],
+    paragraphs: [
+      'Upload PNG/JPG, click a image to move, rotate, or scale it in the room. Export JSON to share a layout; data stays in the browser unless you export.',
+      'Replace the placeholder room by dropping a `room.glb` into the app’s public models folder.',
+    ],
+  },
 ];
 
 export function getConcept(slug: string): Concept | undefined {

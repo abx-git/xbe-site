@@ -44,6 +44,14 @@ jobs:
         run: npm run build
         working-directory: vault
 
+      - name: Install room-studio dependencies
+        run: npm ci
+        working-directory: room-studio
+
+      - name: Build Room Studio SPA
+        run: npm run build
+        working-directory: room-studio
+
       - name: Build site
         run: npm run build
 

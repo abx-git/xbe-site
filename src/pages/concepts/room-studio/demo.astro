@@ -1,0 +1,23 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import RoomStudioEmbed from '../../../components/RoomStudioEmbed.astro';
+---
+
+<Layout
+  title="Room Studio — demo"
+  description="Embedded 3D room with image placement. Data stays local in your browser."
+  path="/concepts/room-studio/demo"
+>
+  <PageIntro
+    label="Demo · Room Studio"
+    title="Room Studio"
+    description="Embedded from /room-studio/. Layout and uploads stay local in your browser."
+  />
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <p class="mb-6 text-sm text-text-muted">
+      <a href="/concepts/room-studio" class="text-accent-deep hover:underline">← back to Room Studio concept</a>
+    </p>
+    <RoomStudioEmbed />
+  </div>
+</Layout>
