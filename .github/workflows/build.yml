@@ -1,0 +1,58 @@
+name: Build X-BE Site
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-xbe-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install vault dependencies
+        run: npm ci
+        working-directory: vault
+
+      - name: Build encrypted vault SPA
+        run: npm run build
+        working-directory: vault
+
+      - name: Install room-studio dependencies
+        run: npm ci
+        working-directory: room-studio
+
+      - name: Build Room Studio SPA
+        run: npm run build
+        working-directory: room-studio
+
+      - name: Setup Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render legacy migration book
+        run: bash scripts/render-with-mermaid.sh
+        working-directory: docs/legacy-migration
+
+      - name: Build site
+        run: npm run build
+
+      - name: Verify legacy migration output
+        run: |
+          test -f dist/legacy-migration/index.html
+          test -f dist/legacy-migration/Legacy-Migration.pdf
+          test -f dist/legacy-migration/site_libs/quarto-diagram/mermaid.min.js
