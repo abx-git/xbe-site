@@ -16,7 +16,7 @@ flowchart LR
 
 ## Navigation
 
-- **Presentation (English, B2)** — `presentation/`: two-slide concept (ruleset baseline → KNLOBI XML specification) plus validation log
+- **Presentation (English, B2)** — `presentation/`: phase model from the validated requirement catalogue through architecture, iterative implementation, and testing, plus the validation log
 - **Verfahren** — Phasen und Arbeitsschritte unter `verfahren/`
 - **FAQ** — Antworten auf wiederkehrende Fragen
 - **Glossar** — zentrale Begriffe
