@@ -1,0 +1,28 @@
+---
+description: Regeln für das Quarto-Buch Legacy-Migration unter docs/legacy-migration
+globs: docs/legacy-migration/**
+alwaysApply: false
+---
+
+# Legacy-Migration (Quarto + Obsidian)
+
+Dieser Bereich ist ein Quarto-**book**-Projekt und gleichzeitig Obsidian-Vault.
+
+## Inhalte
+
+- Neue Kapitel und Texte **ausschließlich als `.md`** anlegen — **keine** `.qmd`-Dateien.
+- Jedes neue Kapitel in `docs/legacy-migration/_quarto.yml` unter `book.chapters` eintragen (Reihenfolge = Buchstruktur).
+- Diagramme als **Mermaid** in Markdown fenced blocks (` ```mermaid `) schreiben, nicht als eingebettete Binärbilder im Repo.
+- Literatur und Zitate über `docs/legacy-migration/references.bib` pflegen; im Text Pandoc-Zitate (`[@key]`) verwenden.
+
+## Build und Artefakte
+
+- HTML- und PDF-Ausgabe werden nach `public/legacy-migration/` gerendert und nicht versioniert.
+- Nicht committen: `public/legacy-migration/`, `docs/legacy-migration/_book/`, `docs/legacy-migration/.quarto/`.
+- Lokal: `bash docs/legacy-migration/scripts/render-with-mermaid.sh` (bindet Mermaid für Obsidian-` ```mermaid `-Blöcke ein), danach `npm run build` oder `npm run dev` für `/legacy-migration/`.
+- Den Render-Skript nicht durch nacktes `quarto render` ersetzen, außer die Mermaid-Assets werden gleichwertig nach `public/legacy-migration/site_libs/quarto-diagram/` kopiert.
+
+## Website-Integration
+
+- Keine Astro-Routen unter `src/pages/` für dieses Buch anlegen — Auslieferung erfolgt als statische Dateien aus `public/legacy-migration/`.
+- Bestehende Builds (Vault, Room Studio, Astro) nicht umbauen; nur den dokumentierten CI-Schritt für Quarto ergänzen, wenn die Pipeline geändert wird.

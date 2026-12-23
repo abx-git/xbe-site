@@ -52,6 +52,13 @@ jobs:
         run: npm run build
         working-directory: room-studio
 
+      - name: Setup Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render legacy migration book
+        run: bash scripts/render-with-mermaid.sh
+        working-directory: docs/legacy-migration
+
       - name: Build site
         run: npm run build
 

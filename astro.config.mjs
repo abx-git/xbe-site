@@ -21,6 +21,9 @@ export default defineConfig({
             if (req.url === '/vault' || req.url === '/vault/') {
               req.url = '/vault/index.html';
             }
+            if (req.url === '/legacy-migration' || req.url === '/legacy-migration/') {
+              req.url = '/legacy-migration/index.html';
+            }
             next();
           });
         },

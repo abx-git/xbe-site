@@ -26,6 +26,7 @@ src/
   pages/       # routes
 room-studio/   # 3D room + image placement SPA (build → public/room-studio/)
 vault/         # encrypted local vault SPA (build → public/vault/)
+docs/legacy-migration/  # Quarto book (.md, Obsidian vault) → public/legacy-migration/
 public/        # favicon, robots.txt, CNAME; SPAs built into public/*/ before site build
 ```
 

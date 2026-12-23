@@ -1,0 +1,48 @@
+project:
+  type: book
+  output-dir: ../../public/legacy-migration
+
+book:
+  title: "Legacy-Migration"
+  subtitle: "Verfahren, Glossar und FAQ"
+  author: "X-BE"
+  date: today
+  chapters:
+    - index.md
+    - verfahren/01-ueberblick.md
+    - verfahren/02-vorbereitung.md
+    - verfahren/03-durchfuehrung.md
+    - verfahren/04-abschluss.md
+    - faq.md
+    - glossar.md
+
+bibliography: references.bib
+
+filters:
+  - filters/md-mermaid.lua
+
+format:
+  html:
+    lang: de
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-copy: true
+    mermaid:
+      theme: neutral
+    include-in-header:
+      - text: |
+          <link href="/legacy-migration/site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+          <meta name="mermaid-theme" content="neutral">
+    include-after-body:
+      - text: |
+          <script src="/legacy-migration/site_libs/quarto-diagram/mermaid.min.js"></script>
+          <script src="/legacy-migration/site_libs/quarto-diagram/mermaid-init.js"></script>
+  typst:
+    lang: de
+    papersize: a4
+    toc: true
+    number-sections: true
+
+execute:
+  enabled: false
