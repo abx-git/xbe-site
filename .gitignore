@@ -2,6 +2,9 @@
 dist/
 public/vault/
 public/room-studio/
+public/legacy-migration/
+docs/legacy-migration/_book/
+docs/legacy-migration/.quarto/
 # generated types
 .astro/
 
