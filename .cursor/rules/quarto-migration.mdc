@@ -10,6 +10,7 @@ Dieser Bereich ist ein Quarto-**book**-Projekt und gleichzeitig Obsidian-Vault.
 
 ## Inhalte
 
+- Präsentationsinhalt unter `docs/legacy-migration/presentation/`: **Englisch B2**, inhaltlich im `validation-log.md` nachvollziehbar validieren; projektspezifische Begriffe (z. B. KNLOBI XML) nicht als externe Standards ausgeben.
 - Neue Kapitel und Texte **ausschließlich als `.md`** anlegen — **keine** `.qmd`-Dateien.
 - Jedes neue Kapitel in `docs/legacy-migration/_quarto.yml` unter `book.chapters` eintragen (Reihenfolge = Buchstruktur).
 - Diagramme als **Mermaid** in Markdown fenced blocks (` ```mermaid `) schreiben, nicht als eingebettete Binärbilder im Repo.
