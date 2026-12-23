@@ -9,6 +9,10 @@ book:
   date: today
   chapters:
     - index.md
+    - presentation/00-overview.md
+    - presentation/01-slide-requirements-ruleset-baseline.md
+    - presentation/02-slide-schema-specification-knlobi.md
+    - presentation/validation-log.md
     - verfahren/01-ueberblick.md
     - verfahren/02-vorbereitung.md
     - verfahren/03-durchfuehrung.md
